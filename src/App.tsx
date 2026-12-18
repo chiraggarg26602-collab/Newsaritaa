@@ -16,7 +16,11 @@ import { OurCraftView } from './components/OurCraftView';
 import { AboutStoryView } from './components/AboutStoryView';
 import { Footer } from './components/Footer';
 import { NotificationToast } from './components/NotificationToast';
+import { SiteBlockedScreen } from './components/SiteBlockedScreen';
 import { ArrowRight, Sparkles } from 'lucide-react';
+
+// Set to false to restore the full site
+const SITE_LOCKED = true;
 
 export default function App() {
   const [currentTab, setCurrentTab] = useState<'home' | 'shop' | 'craft' | 'about'>('home');
@@ -106,6 +110,10 @@ export default function App() {
   };
 
   const wishlistIds = wishlistItems.map(item => item.product.id);
+
+  if (SITE_LOCKED) {
+    return <SiteBlockedScreen />;
+  }
 
   return (
     <div className="min-h-screen bg-[#FAF4F8] flex flex-col font-sans text-[#2B1A2A] antialiased">
